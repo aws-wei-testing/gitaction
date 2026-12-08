@@ -11,7 +11,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     runs-on:
-      - codebuild-gitorgrunner-${{ github.run_id }}-${{ github.run_attempt }}
+      - codebuild-githuborgrunner2-${{ github.run_id }}-${{ github.run_attempt }}
       - job-core-build-and-deploy
     environment:
       name: prod          
