@@ -25,4 +25,4 @@ jobs:
         run: |
           echo "BUILD_ID=$CODEBUILD_BUILD_ID"
           echo "INITIATOR=$CODEBUILD_INITIATOR"
-          echo $date
+          echo "wei"
