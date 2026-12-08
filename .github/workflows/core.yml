@@ -20,7 +20,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - run: echo "build and deploy test"
+      - run: echo "build and deploy test1"
       - name: Identify which CodeBuild build ran
         run: |
           echo "BUILD_ID=$CODEBUILD_BUILD_ID"
