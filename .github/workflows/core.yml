@@ -1,0 +1,27 @@
+name: core
+
+on:
+  workflow_call:
+
+jobs:
+  core-build-and-deploy:
+    name: build-and-deploy
+    concurrency:
+      group: core-deploy-prod
+      cancel-in-progress: false
+      queue: max
+    runs-on:
+      - codebuild-githubrunner-${{ github.run_id }}-${{ github.run_attempt }}
+      - job-core-build-and-deploy
+    environment:
+      name: prod          
+      deployment: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: echo "build and deploy test"
+      - name: Identify which CodeBuild build ran
+        run: |
+          echo "BUILD_ID=$CODEBUILD_BUILD_ID"
+          echo "INITIATOR=$CODEBUILD_INITIATOR"
