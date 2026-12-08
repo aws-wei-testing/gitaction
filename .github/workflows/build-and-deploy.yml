@@ -1,5 +1,4 @@
 name: Build and Deploy
-
 on:
   push:
     branches: [main]
@@ -7,7 +6,6 @@ on:
 concurrency:
   group: build-and-deploy-main
   queue: max
-
 permissions: {}
 
 jobs:
